@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Drop Hero - charity: water</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a5490 0%, #0c3a5e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: #FFC107;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #000000;
+            text-transform: lowercase;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: #333;
+            margin-top: 0.25rem;
+        }
+
+        /* Game Container */
+        .game-wrapper {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .stat-value {
+            color: #000;
+            font-size: 1.3rem;
+        }
+
+        .lives {
+            font-size: 1.5rem;
+        }
+
+        .villages-progress {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #FFC107, #ff9800);
+            height: 100%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        /* Game Area */
+        .game-container {
+            background: linear-gradient(180deg, #87ceeb 0%, #4a90e2 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Clouds background */
+        .game-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.3) 0%, transparent 40%),
+                radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.25) 0%, transparent 40%),
+                radial-gradient(ellipse at 50% 60%, rgba(255,255,255,0.2) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .game-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Water Drop */
+        .water-drop {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 2.5rem;
+            animation: fall linear;
+            user-select: none;
+            transition: transform 0.1s;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .water-drop:hover {
+            transform: scale(1.2);
+        }
+
+        .water-drop.clean::before {
+            content: '💧';
+        }
+
+        .water-drop.contaminated::before {
+            content: '☠️';
+        }
+
+        @keyframes fall {
+            from {
+                top: -60px;
+            }
+            to {
+                top: 100%;
+            }
+        }
+
+        /* Splash Effect */
+        .splash {
+            position: absolute;
+            font-size: 2rem;
+            pointer-events: none;
+            animation: splash 0.6s ease-out forwards;
+            font-weight: bold;
+        }
+
+        .splash.good {
+            color: #4CAF50;
+        }
+
+        .splash.bad {
+            color: #f44336;
+        }
+
+        @keyframes splash {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-50px) scale(1.5);
+            }
+        }
+
+        /* Controls */
+        .controls {
+            text-align: center;
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: #FFC107;
+            color: #000;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        .btn:hover {
+            background: #ffb300;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+        }
+
+        /* Game States */
+        .game-state {
+            text-align: center;
+            padding: 3rem;
+            color: white;
+        }
+
+        .game-state h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-state p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .game-state.hidden {
+            display: none;
+        }
+
+        /* Celebration */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FFC107;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Info Section */
+        .info-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-section h3 {
+            color: #FFC107;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .info-section p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-stat {
+            background: #FFC107;
+            color: #000;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0.75rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .stats-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .game-container {
+                min-height: 400px;
+                padding: 1rem;
+            }
+
+            .water-drop {
+                width: 35px;
+                height: 45px;
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .game-state h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Pulse Animation for Lives */
+        @keyframes pulse-red {
+            0%, 100% {
+                color: #f44336;
+            }
+            50% {
+                color: #ff1744;
+                transform: scale(1.1);
+            }
+        }
+
+        .lives.warning {
+            animation: pulse-red 0.5s ease-in-out 3;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">charity: water</div>
+        <div class="tagline">Water Drop Hero - Help Bring Clean Water to Villages Worldwide</div>
+    </header>
+
+    <!-- Game Wrapper -->
+    <div class="game-wrapper">
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-label">Score:</span>
+                <span class="stat-value" id="score">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Lives:</span>
+                <span class="lives" id="lives">💧💧💧</span>
+            </div>
+            <div class="villages-progress">
+                <div class="stat-label">Villages Saved: <span id="villages">0</span> / 10</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Container -->
+        <div class="game-container" id="gameContainer">
+            <div class="game-content">
+                <!-- Start Screen -->
+                <div class="game-state" id="startScreen">
+                    <h2>🌊 Water Drop Hero 🌊</h2>
+                    <p>Help bring clean water to communities worldwide!</p>
+                    <p><strong>How to Play:</strong><br>
+                    Click clean water drops 💧 to collect them (+10 points)<br>
+                    Avoid contaminated drops ☠️ (lose 1 life)<br>
+                    Save 10 villages to win!</p>
+                    <button class="btn" onclick="startGame()">Start Game</button>
+                </div>
+
+                <!-- Game Over Screen -->
+                <div class="game-state hidden" id="gameOverScreen">
+                    <h2>😢 Game Over</h2>
+                    <p>You ran out of lives, but every effort counts!</p>
+                    <p>Final Score: <span id="finalScore">0</span></p>
+                    <p>Villages Saved: <span id="finalVillages">0</span> / 10</p>
+                    <button class="btn" onclick="resetGame()">Try Again</button>
+                    <button class="btn btn-secondary" onclick="window.open('https://www.charitywater.org/donate', '_blank')">Donate to charity: water</button>
+                </div>
+
+                <!-- Win Screen -->
+                <div class="game-state hidden" id="winScreen">
+                    <h2>🎉 Congratulations! 🎉</h2>
+                    <p>You helped bring clean water to 10 villages!</p>
+                    <p>Final Score: <span id="winScore">0</span></p>
+                    <p class="impact-stat">771 million people lack access to clean water. Your actions can make a difference!</p>
+                    <button class="btn" onclick="resetGame()">Play Again</button>
+                    <button class="btn btn-secondary" onclick="window.open('https://www.charitywater.org/donate', '_blank')">Make a Real Impact - Donate</button>
+                </div>
+
+                <!-- Active Game Area (hidden initially) -->
+                <div id="gameArea" class="hidden"></div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn btn-secondary" id="resetBtn" onclick="resetGame()" style="display: none;">Reset Game</button>
+            <button class="btn btn-secondary" id="pauseBtn" onclick="togglePause()" style="display: none;">Pause</button>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <h3>💧 About charity: water</h3>
+            <p>charity: water is a non-profit organization bringing clean and safe drinking water to people in developing countries. 771 million people in the world live without clean water.</p>
+            <p>That's nearly 1 in 10 people worldwide. Or, twice the population of the United States. The majority live in isolated rural areas and spend hours every day walking to collect water for their family.</p>
+            <p><strong>Every game you play raises awareness. Consider making a real donation to help communities worldwide.</strong></p>
+        </div>
+    </div>
+
+    <!-- Celebration Container -->
+    <div class="celebration" id="celebration"></div>
+
+    <script>
+        // Game State
+        let gameActive = false;
+        let gamePaused = false;
+        let score = 0;
+        let lives = 3;
+        let villages = 0;
+        let dropInterval;
+        let dropSpeed = 3000; // milliseconds between drops
+        let difficultyInterval;
+
+        // DOM Elements
+        const gameContainer = document.getElementById('gameContainer');
+        const gameArea = document.getElementById('gameArea');
+        const startScreen = document.getElementById('startScreen');
+        const gameOverScreen = document.getElementById('gameOverScreen');
+        const winScreen = document.getElementById('winScreen');
+        const scoreDisplay = document.getElementById('score');
+        const livesDisplay = document.getElementById('lives');
+        const villagesDisplay = document.getElementById('villages');
+        const progressFill = document.getElementById('progressFill');
+        const resetBtn = document.getElementById('resetBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const celebration = document.getElementById('celebration');
+
+        // Start Game
+        function startGame() {
+            gameActive = true;
+            gamePaused = false;
+            score = 0;
+            lives = 3;
+            villages = 0;
+            dropSpeed = 3000;
+
+            updateUI();
+            showGameScreen();
+
+            // Start dropping water drops
+            dropInterval = setInterval(createDrop, dropSpeed);
+
+            // Increase difficulty over time
+            difficultyInterval = setInterval(() => {
+                if (dropSpeed > 1000) {
+                    dropSpeed -= 200;
+                    clearInterval(dropInterval);
+                    dropInterval = setInterval(createDrop, dropSpeed);
+                }
+            }, 10000); // Increase difficulty every 10 seconds
+        }
+
+        // Show Game Screen
+        function showGameScreen() {
+            startScreen.classList.add('hidden');
+            gameOverScreen.classList.add('hidden');
+            winScreen.classList.add('hidden');
+            gameArea.classList.remove('hidden');
+            resetBtn.style.display = 'inline-block';
+            pauseBtn.style.display = 'inline-block';
+        }
+
+        // Create Water Drop
+        function createDrop() {
+            if (!gameActive || gamePaused) return;
+
+            const drop = document.createElement('div');
+            drop.className = 'water-drop';
+            
+            // 70% chance clean, 30% contaminated
+            const isClean = Math.random() > 0.3;
+            drop.classList.add(isClean ? 'clean' : 'contaminated');
+
+            // Random horizontal position
+            const leftPosition = Math.random() * (gameContainer.offsetWidth - 50);
+            drop.style.left = leftPosition + 'px';
+
+            // Random fall duration (3-6 seconds)
+            const fallDuration = 3 + Math.random() * 3;
+            drop.style.animationDuration = fallDuration + 's';
+
+            // Click handler
+            drop.onclick = function() {
+                handleDropClick(drop, isClean);
+            };
+
+            gameArea.appendChild(drop);
+
+            // Remove drop after it falls (missed)
+            setTimeout(() => {
+                if (drop.parentElement) {
+                    drop.remove();
+                }
+            }, fallDuration * 1000);
+        }
+
+        // Handle Drop Click
+        function handleDropClick(drop, isClean) {
+            if (!gameActive || gamePaused) return;
+
+            const rect = drop.getBoundingClientRect();
+            const splash = document.createElement('div');
+            splash.className = 'splash';
+            splash.style.left = rect.left + 'px';
+            splash.style.top = rect.top + 'px';
+
+            if (isClean) {
+                // Clean water - gain points
+                score += 10;
+                splash.textContent = '+10';
+                splash.classList.add('good');
+                
+                // Check village milestone
+                if (score % 250 === 0 && score > 0) {
+                    villages++;
+                    showVillageCelebration();
+                    updateProgress();
+                    
+                    // Check win condition
+                    if (villages >= 10) {
+                        winGame();
+                    }
+                }
+            } else {
+                // Contaminated water - lose life
+                lives--;
+                splash.textContent = '-1 Life';
+                splash.classList.add('bad');
+                
+                // Pulse lives display
+                livesDisplay.classList.add('warning');
+                setTimeout(() => livesDisplay.classList.remove('warning'), 1500);
+                
+                // Check lose condition
+                if (lives <= 0) {
+                    gameOver();
+                }
+            }
+
+            document.body.appendChild(splash);
+            setTimeout(() => splash.remove(), 600);
+
+            drop.remove();
+            updateUI();
+        }
+
+        // Update UI
+        function updateUI() {
+            scoreDisplay.textContent = score;
+            livesDisplay.textContent = '💧'.repeat(lives);
+            villagesDisplay.textContent = villages;
+        }
+
+        // Update Progress Bar
+        function updateProgress() {
+            const percentage = (villages / 10) * 100;
+            progressFill.style.width = percentage + '%';
+            progressFill.textContent = Math.round(percentage) + '%';
+        }
+
+        // Village Celebration
+        function showVillageCelebration() {
+            const message = document.createElement('div');
+            message.className = 'splash good';
+            message.textContent = `Village ${villages} Saved! 🎉`;
+            message.style.left = '50%';
+            message.style.top = '50%';
+            message.style.transform = 'translate(-50%, -50%)';
+            message.style.fontSize = '2.5rem';
+            message.style.zIndex = '100';
+            document.body.appendChild(message);
+            setTimeout(() => message.remove(), 2000);
+        }
+
+        // Win Game
+        function winGame() {
+            gameActive = false;
+            clearInterval(dropInterval);
+            clearInterval(difficultyInterval);
+
+            // Clear remaining drops
+            gameArea.innerHTML = '';
+
+            // Show win screen
+            document.getElementById('winScore').textContent = score;
+            gameOverScreen.classList.add('hidden');
+            startScreen.classList.add('hidden');
+            gameArea.classList.add('hidden');
+            winScreen.classList.remove('hidden');
+
+            // Confetti celebration
+            createConfetti();
+        }
+
+        // Game Over
+        function gameOver() {
+            gameActive = false;
+            clearInterval(dropInterval);
+            clearInterval(difficultyInterval);
+
+            // Clear remaining drops
+            gameArea.innerHTML = '';
+
+            // Show game over screen
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('finalVillages').textContent = villages;
+            gameOverScreen.classList.remove('hidden');
+            startScreen.classList.add('hidden');
+            gameArea.classList.add('hidden');
+            winScreen.classList.add('hidden');
+        }
+
+        // Reset Game
+        function resetGame() {
+            gameActive = false;
+            gamePaused = false;
+            clearInterval(dropInterval);
+            clearInterval(difficultyInterval);
+            gameArea.innerHTML = '';
+
+            score = 0;
+            lives = 3;
+            villages = 0;
+
+            updateUI();
+            updateProgress();
+
+            // Show start screen
+            startScreen.classList.remove('hidden');
+            gameOverScreen.classList.add('hidden');
+            winScreen.classList.add('hidden');
+            gameArea.classList.add('hidden');
+            resetBtn.style.display = 'none';
+            pauseBtn.style.display = 'none';
+        }
+
+        // Toggle Pause
+        function togglePause() {
+            gamePaused = !gamePaused;
+            pauseBtn.textContent = gamePaused ? 'Resume' : 'Pause';
+        }
+
+        // Create Confetti
+        function createConfetti() {
+            const colors = ['#FFC107', '#ff9800', '#4CAF50', '#2196F3', '#f44336'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    celebration.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
