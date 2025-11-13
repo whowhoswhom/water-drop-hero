@@ -3,9 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Water Drop Hero - charity: water</title>
+    <title>Water Drop Hero | charity: water Game</title>
+    
+    <!-- Google Fonts - Using Montserrat as it's close to charity: water's brand style -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
     
     <style>
+        :root {
+            --cw-yellow: #FFC20E;
+            --cw-black: #000000;
+            --clean-blue: #00A7E1;
+            --contaminated-dark: #4A4A4A;
+            --success-green: #2ECC71;
+            --danger-red: #E74C3C;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,711 +25,1036 @@
         }
 
         body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, #1a5490 0%, #0c3a5e 100%);
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             overflow-x: hidden;
         }
 
-        /* Header */
-        .header {
-            background: #FFC107;
-            padding: 1rem;
+        /* Logo Section */
+        .logo-section {
             text-align: center;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease;
         }
 
         .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #000000;
-            text-transform: lowercase;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--cw-yellow);
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
         }
 
         .tagline {
-            font-size: 0.9rem;
-            color: #333;
-            margin-top: 0.25rem;
+            color: white;
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.9;
         }
 
         /* Game Container */
-        .game-wrapper {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 1rem;
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            max-width: 900px;
+            width: 95%;
+            position: relative;
+            animation: slideUp 0.8s ease;
+        }
+
+        /* Difficulty Selection Screen */
+        .difficulty-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .difficulty-screen h2 {
+            color: var(--cw-black);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .difficulty-screen p {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .difficulty-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .difficulty-btn {
+            background: var(--cw-yellow);
+            color: var(--cw-black);
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 194, 14, 0.4);
+        }
+
+        .difficulty-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 194, 14, 0.6);
+        }
+
+        .difficulty-btn.easy {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .difficulty-btn.hard {
+            background: var(--danger-red);
+            color: white;
+        }
+
+        .difficulty-info {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #666;
         }
 
         /* Stats Bar */
         .stats-bar {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 15px;
-            padding: 1rem 1.5rem;
-            margin-bottom: 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            padding: 15px 20px;
+            background: linear-gradient(135deg, var(--cw-yellow), #FFD54F);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
         }
 
         .stat {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 0.5rem;
-            font-weight: 600;
         }
 
         .stat-label {
-            color: #666;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--cw-black);
+            text-transform: uppercase;
+            margin-bottom: 5px;
         }
 
         .stat-value {
-            color: #000;
-            font-size: 1.3rem;
-        }
-
-        .lives {
             font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--cw-black);
         }
 
-        .villages-progress {
-            flex: 1;
-            min-width: 200px;
+        .lives-container {
+            display: flex;
+            gap: 5px;
+        }
+
+        .life {
+            font-size: 1.5rem;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Game Area */
+        .game-area {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(180deg, #E3F2FD 0%, #BBDEFB 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--cw-yellow);
+            margin-bottom: 20px;
+        }
+
+        .bucket {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 80px;
+            background: var(--cw-yellow);
+            border-radius: 0 0 15px 15px;
+            border: 3px solid var(--cw-black);
+            transition: left 0.05s linear;
+            cursor: grab;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .bucket::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -5px;
+            right: -5px;
+            height: 15px;
+            background: var(--cw-yellow);
+            border: 3px solid var(--cw-black);
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .drop {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+            user-select: none;
+        }
+
+        .drop:hover {
+            transform: scale(1.2);
+        }
+
+        .drop.clean::after {
+            content: '💧';
+        }
+
+        .drop.contaminated::after {
+            content: '☠️';
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            margin-bottom: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--cw-black);
         }
 
         .progress-bar {
-            background: #e0e0e0;
-            height: 25px;
+            width: 100%;
+            height: 30px;
+            background: #E0E0E0;
             border-radius: 15px;
             overflow: hidden;
-            margin-top: 0.5rem;
+            border: 2px solid var(--cw-black);
         }
 
         .progress-fill {
-            background: linear-gradient(90deg, #FFC107, #ff9800);
             height: 100%;
+            background: linear-gradient(90deg, var(--clean-blue), var(--cw-yellow));
             transition: width 0.5s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #000;
-            font-weight: bold;
-            font-size: 0.85rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
         }
 
-        /* Game Area */
-        .game-container {
-            background: linear-gradient(180deg, #87ceeb 0%, #4a90e2 100%);
-            border-radius: 20px;
-            padding: 2rem;
-            min-height: 500px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Clouds background */
-        .game-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.3) 0%, transparent 40%),
-                radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.25) 0%, transparent 40%),
-                radial-gradient(ellipse at 50% 60%, rgba(255,255,255,0.2) 0%, transparent 40%);
-            pointer-events: none;
-        }
-
-        .game-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Water Drop */
-        .water-drop {
-            position: absolute;
-            width: 40px;
-            height: 50px;
-            cursor: pointer;
-            font-size: 2.5rem;
-            animation: fall linear;
-            user-select: none;
-            transition: transform 0.1s;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
-        }
-
-        .water-drop:hover {
-            transform: scale(1.2);
-        }
-
-        .water-drop.clean::before {
-            content: '💧';
-        }
-
-        .water-drop.contaminated::before {
-            content: '☠️';
-        }
-
-        @keyframes fall {
-            from {
-                top: -60px;
-            }
-            to {
-                top: 100%;
-            }
-        }
-
-        /* Splash Effect */
-        .splash {
-            position: absolute;
-            font-size: 2rem;
-            pointer-events: none;
-            animation: splash 0.6s ease-out forwards;
-            font-weight: bold;
-        }
-
-        .splash.good {
-            color: #4CAF50;
-        }
-
-        .splash.bad {
-            color: #f44336;
-        }
-
-        @keyframes splash {
-            0% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(-50px) scale(1.5);
-            }
-        }
-
-        /* Controls */
+        /* Control Buttons */
         .controls {
-            text-align: center;
-            margin-top: 2rem;
             display: flex;
-            gap: 1rem;
+            gap: 15px;
             justify-content: center;
             flex-wrap: wrap;
         }
 
         .btn {
-            background: #FFC107;
-            color: #000;
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
             border: none;
-            padding: 1rem 2rem;
             border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: bold;
             cursor: pointer;
             transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 0.05rem;
-            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
         }
 
-        .btn:hover {
-            background: #ffb300;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.6);
+        .btn-primary {
+            background: var(--cw-yellow);
+            color: var(--cw-black);
         }
 
-        .btn:active {
-            transform: translateY(0);
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 194, 14, 0.4);
         }
 
         .btn-secondary {
-            background: #fff;
+            background: var(--cw-black);
+            color: var(--cw-yellow);
         }
 
         .btn-secondary:hover {
-            background: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
         }
 
-        /* Game States */
-        .game-state {
+        /* Milestone Messages */
+        .milestone-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: var(--cw-yellow);
+            color: var(--cw-black);
+            padding: 30px 50px;
+            border-radius: 20px;
+            font-size: 1.5rem;
+            font-weight: 900;
             text-align: center;
-            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            animation: popIn 0.6s ease forwards;
+            border: 4px solid var(--cw-black);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(-180deg);
+            }
+            60% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(10deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            }
+        }
+
+        /* Combo Counter */
+        .combo-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--success-green);
             color: white;
-        }
-
-        .game-state h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        .game-state p {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 900;
             font-size: 1.2rem;
-            margin-bottom: 2rem;
-            line-height: 1.6;
-        }
-
-        .game-state.hidden {
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
             display: none;
+            animation: pulse 0.5s ease infinite;
         }
 
-        /* Celebration */
-        .celebration {
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Game Over / Win Screen */
+        .end-screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            pointer-events: none;
-            z-index: 1000;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
         }
 
-        .confetti {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background: #FFC107;
-            animation: confetti-fall 3s linear forwards;
-        }
-
-        @keyframes confetti-fall {
-            0% {
-                transform: translateY(0) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(100vh) rotate(720deg);
-                opacity: 0;
-            }
-        }
-
-        /* Info Section */
-        .info-section {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 15px;
-            padding: 2rem;
-            margin-top: 2rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .info-section h3 {
-            color: #FFC107;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-
-        .info-section p {
-            color: #333;
-            line-height: 1.6;
-            margin-bottom: 0.5rem;
-        }
-
-        .impact-stat {
-            background: #FFC107;
-            color: #000;
-            padding: 1rem;
-            border-radius: 10px;
-            margin: 1rem 0;
+        .end-content {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
             text-align: center;
-            font-weight: bold;
+            max-width: 500px;
+            animation: slideUp 0.5s ease;
         }
 
-        /* Responsive */
+        .end-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--cw-black);
+        }
+
+        .end-content .score-display {
+            font-size: 3rem;
+            color: var(--cw-yellow);
+            font-weight: 900;
+            margin: 20px 0;
+        }
+
+        .end-content p {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .charity-footer {
+            background: var(--cw-black);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            margin-top: 30px;
+            width: 95%;
+            max-width: 900px;
+        }
+
+        .charity-footer .logo-footer {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--cw-yellow);
+            margin-bottom: 15px;
+        }
+
+        .charity-footer p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            background: var(--cw-yellow);
+            color: var(--cw-black);
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 194, 14, 0.4);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .shake {
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes splash {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        .splash-effect {
+            animation: splash 0.5s ease;
+        }
+
+        /* Responsive Design */
         @media (max-width: 768px) {
-            .header {
-                padding: 0.75rem;
+            .game-container {
+                padding: 20px;
             }
 
-            .logo {
-                font-size: 1.4rem;
+            .game-area {
+                height: 400px;
             }
 
             .stats-bar {
                 flex-direction: column;
-                text-align: center;
+                gap: 15px;
             }
 
-            .game-container {
-                min-height: 400px;
-                padding: 1rem;
+            .difficulty-buttons {
+                flex-direction: column;
             }
 
-            .water-drop {
-                width: 35px;
-                height: 45px;
+            .difficulty-btn {
+                width: 100%;
+            }
+
+            .logo {
                 font-size: 2rem;
             }
 
-            .btn {
-                padding: 0.75rem 1.5rem;
-                font-size: 1rem;
-            }
-
-            .game-state h2 {
-                font-size: 2rem;
+            .bucket {
+                width: 80px;
+                height: 60px;
             }
         }
 
-        /* Pulse Animation for Lives */
-        @keyframes pulse-red {
-            0%, 100% {
-                color: #f44336;
-            }
-            50% {
-                color: #ff1744;
-                transform: scale(1.1);
-            }
-        }
-
-        .lives.warning {
-            animation: pulse-red 0.5s ease-in-out 3;
+        .hidden {
+            display: none !important;
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
+    <!-- Logo Section -->
+    <div class="logo-section">
         <div class="logo">charity: water</div>
-        <div class="tagline">Water Drop Hero - Help Bring Clean Water to Villages Worldwide</div>
-    </header>
+        <div class="tagline">Help bring clean water to communities worldwide</div>
+    </div>
 
-    <!-- Game Wrapper -->
-    <div class="game-wrapper">
-        <!-- Stats Bar -->
-        <div class="stats-bar">
-            <div class="stat">
-                <span class="stat-label">Score:</span>
-                <span class="stat-value" id="score">0</span>
+    <!-- Game Container -->
+    <div class="game-container">
+        <!-- Difficulty Selection Screen -->
+        <div class="difficulty-screen" id="difficultyScreen">
+            <h2>Select Your Difficulty</h2>
+            <p>Choose your challenge level to help save villages and bring clean water to those in need!</p>
+            
+            <div class="difficulty-buttons">
+                <div>
+                    <button class="difficulty-btn easy" onclick="startGame('easy')">
+                        🌟 EASY
+                    </button>
+                    <div class="difficulty-info">5 Lives • Slower Speed • 2000 Points to Win</div>
+                </div>
+                <div>
+                    <button class="difficulty-btn" onclick="startGame('normal')">
+                        💧 NORMAL
+                    </button>
+                    <div class="difficulty-info">3 Lives • Normal Speed • 2500 Points to Win</div>
+                </div>
+                <div>
+                    <button class="difficulty-btn hard" onclick="startGame('hard')">
+                        🔥 HARD
+                    </button>
+                    <div class="difficulty-info">2 Lives • Faster Speed • 3000 Points to Win</div>
+                </div>
             </div>
-            <div class="stat">
-                <span class="stat-label">Lives:</span>
-                <span class="lives" id="lives">💧💧💧</span>
+        </div>
+
+        <!-- Game Screen -->
+        <div class="game-screen hidden" id="gameScreen">
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat">
+                    <div class="stat-label">Score</div>
+                    <div class="stat-value" id="scoreDisplay">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Difficulty</div>
+                    <div class="stat-value" id="difficultyDisplay">-</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Lives</div>
+                    <div class="lives-container" id="livesDisplay"></div>
+                </div>
             </div>
-            <div class="villages-progress">
-                <div class="stat-label">Villages Saved: <span id="villages">0</span> / 10</div>
+
+            <!-- Game Area -->
+            <div class="game-area" id="gameArea">
+                <div class="bucket" id="bucket"></div>
+                <div class="combo-counter" id="comboCounter">COMBO x5! +25</div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="progress-section">
+                <div class="progress-label">
+                    <span>Villages Saved: <span id="villagesCount">0</span> / <span id="villagesTotal">10</span></span>
+                    <span>Next: <span id="nextMilestone">250</span> pts</span>
+                </div>
                 <div class="progress-bar">
-                    <div class="progress-fill" id="progressFill" style="width: 0%">0%</div>
+                    <div class="progress-fill" id="progressFill" style="width: 0%">
+                        <span id="progressPercent">0%</span>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Game Container -->
-        <div class="game-container" id="gameContainer">
-            <div class="game-content">
-                <!-- Start Screen -->
-                <div class="game-state" id="startScreen">
-                    <h2>🌊 Water Drop Hero 🌊</h2>
-                    <p>Help bring clean water to communities worldwide!</p>
-                    <p><strong>How to Play:</strong><br>
-                    Click clean water drops 💧 to collect them (+10 points)<br>
-                    Avoid contaminated drops ☠️ (lose 1 life)<br>
-                    Save 10 villages to win!</p>
-                    <button class="btn" onclick="startGame()">Start Game</button>
-                </div>
-
-                <!-- Game Over Screen -->
-                <div class="game-state hidden" id="gameOverScreen">
-                    <h2>😢 Game Over</h2>
-                    <p>You ran out of lives, but every effort counts!</p>
-                    <p>Final Score: <span id="finalScore">0</span></p>
-                    <p>Villages Saved: <span id="finalVillages">0</span> / 10</p>
-                    <button class="btn" onclick="resetGame()">Try Again</button>
-                    <button class="btn btn-secondary" onclick="window.open('https://www.charitywater.org/donate', '_blank')">Donate to charity: water</button>
-                </div>
-
-                <!-- Win Screen -->
-                <div class="game-state hidden" id="winScreen">
-                    <h2>🎉 Congratulations! 🎉</h2>
-                    <p>You helped bring clean water to 10 villages!</p>
-                    <p>Final Score: <span id="winScore">0</span></p>
-                    <p class="impact-stat">771 million people lack access to clean water. Your actions can make a difference!</p>
-                    <button class="btn" onclick="resetGame()">Play Again</button>
-                    <button class="btn btn-secondary" onclick="window.open('https://www.charitywater.org/donate', '_blank')">Make a Real Impact - Donate</button>
-                </div>
-
-                <!-- Active Game Area (hidden initially) -->
-                <div id="gameArea" class="hidden"></div>
+            <!-- Controls -->
+            <div class="controls">
+                <button class="btn btn-primary" id="pauseBtn" onclick="togglePause()">PAUSE</button>
+                <button class="btn btn-secondary" onclick="resetGame()">RESTART</button>
             </div>
-        </div>
-
-        <!-- Controls -->
-        <div class="controls">
-            <button class="btn btn-secondary" id="resetBtn" onclick="resetGame()" style="display: none;">Reset Game</button>
-            <button class="btn btn-secondary" id="pauseBtn" onclick="togglePause()" style="display: none;">Pause</button>
-        </div>
-
-        <!-- Info Section -->
-        <div class="info-section">
-            <h3>💧 About charity: water</h3>
-            <p>charity: water is a non-profit organization bringing clean and safe drinking water to people in developing countries. 771 million people in the world live without clean water.</p>
-            <p>That's nearly 1 in 10 people worldwide. Or, twice the population of the United States. The majority live in isolated rural areas and spend hours every day walking to collect water for their family.</p>
-            <p><strong>Every game you play raises awareness. Consider making a real donation to help communities worldwide.</strong></p>
         </div>
     </div>
 
-    <!-- Celebration Container -->
-    <div class="celebration" id="celebration"></div>
+    <!-- End Screen -->
+    <div class="end-screen" id="endScreen">
+        <div class="end-content">
+            <h2 id="endTitle">Game Over</h2>
+            <div class="score-display" id="finalScore">0</div>
+            <p id="endMessage">Keep playing to help more villages!</p>
+            <div class="controls">
+                <button class="btn btn-primary" onclick="resetGame()">PLAY AGAIN</button>
+                <button class="btn btn-secondary" onclick="shareScore()">SHARE SCORE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- charity: water Footer -->
+    <div class="charity-footer">
+        <div class="logo-footer">charity: water</div>
+        <p>771 million people lack access to clean water. Your support can change that.</p>
+        <div class="footer-links">
+            <a href="https://www.charitywater.org/" target="_blank" class="footer-link">Visit Our Website</a>
+            <a href="https://www.charitywater.org/donate" target="_blank" class="footer-link">Donate Now</a>
+            <a href="https://www.charitywater.org/our-projects" target="_blank" class="footer-link">See Our Impact</a>
+        </div>
+    </div>
 
     <script>
         // Game State
-        let gameActive = false;
-        let gamePaused = false;
-        let score = 0;
-        let lives = 3;
-        let villages = 0;
-        let dropInterval;
-        let dropSpeed = 3000; // milliseconds between drops
-        let difficultyInterval;
+        let gameState = {
+            score: 0,
+            lives: 3,
+            villages: 0,
+            totalVillages: 10,
+            combo: 0,
+            isPaused: false,
+            isGameOver: false,
+            difficulty: 'normal',
+            dropSpeed: 2,
+            spawnRate: 1500,
+            winScore: 2500,
+            drops: [],
+            animationFrame: null,
+            spawnInterval: null
+        };
 
-        // DOM Elements
-        const gameContainer = document.getElementById('gameContainer');
-        const gameArea = document.getElementById('gameArea');
-        const startScreen = document.getElementById('startScreen');
-        const gameOverScreen = document.getElementById('gameOverScreen');
-        const winScreen = document.getElementById('winScreen');
-        const scoreDisplay = document.getElementById('score');
-        const livesDisplay = document.getElementById('lives');
-        const villagesDisplay = document.getElementById('villages');
-        const progressFill = document.getElementById('progressFill');
-        const resetBtn = document.getElementById('resetBtn');
-        const pauseBtn = document.getElementById('pauseBtn');
-        const celebration = document.getElementById('celebration');
+        // Difficulty Settings
+        const difficultySettings = {
+            easy: {
+                lives: 5,
+                dropSpeed: 1.5,
+                spawnRate: 2000,
+                winScore: 2000,
+                totalVillages: 8
+            },
+            normal: {
+                lives: 3,
+                dropSpeed: 2,
+                spawnRate: 1500,
+                winScore: 2500,
+                totalVillages: 10
+            },
+            hard: {
+                lives: 2,
+                dropSpeed: 3,
+                spawnRate: 1000,
+                winScore: 3000,
+                totalVillages: 12
+            }
+        };
 
-        // Start Game
-        function startGame() {
-            gameActive = true;
-            gamePaused = false;
-            score = 0;
-            lives = 3;
-            villages = 0;
-            dropSpeed = 3000;
+        // Milestone messages
+        const milestoneMessages = [
+            "First village saved! 🎉",
+            "2 villages now have clean water! 💧",
+            "Amazing! 3 villages helped! 🌟",
+            "Incredible! 4 villages saved! 🎊",
+            "Halfway there! 5 villages! 💪",
+            "6 villages with clean water! 🌊",
+            "7 villages saved! Keep going! ⭐",
+            "8 villages helped! Almost there! 🎯",
+            "9 villages saved! One more! 🏆",
+            "All 10 villages saved! YOU'RE A HERO! 🎉🌍",
+            "11 villages saved! Exceptional! 🌟",
+            "12 villages saved! Legendary! 👑"
+        ];
 
-            updateUI();
-            showGameScreen();
+        // Sound effects (using Web Audio API)
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
 
-            // Start dropping water drops
-            dropInterval = setInterval(createDrop, dropSpeed);
-
-            // Increase difficulty over time
-            difficultyInterval = setInterval(() => {
-                if (dropSpeed > 1000) {
-                    dropSpeed -= 200;
-                    clearInterval(dropInterval);
-                    dropInterval = setInterval(createDrop, dropSpeed);
-                }
-            }, 10000); // Increase difficulty every 10 seconds
-        }
-
-        // Show Game Screen
-        function showGameScreen() {
-            startScreen.classList.add('hidden');
-            gameOverScreen.classList.add('hidden');
-            winScreen.classList.add('hidden');
-            gameArea.classList.remove('hidden');
-            resetBtn.style.display = 'inline-block';
-            pauseBtn.style.display = 'inline-block';
-        }
-
-        // Create Water Drop
-        function createDrop() {
-            if (!gameActive || gamePaused) return;
-
-            const drop = document.createElement('div');
-            drop.className = 'water-drop';
+        function playSound(type) {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
             
-            // 70% chance clean, 30% contaminated
-            const isClean = Math.random() > 0.3;
-            drop.classList.add(isClean ? 'clean' : 'contaminated');
-
-            // Random horizontal position
-            const leftPosition = Math.random() * (gameContainer.offsetWidth - 50);
-            drop.style.left = leftPosition + 'px';
-
-            // Random fall duration (3-6 seconds)
-            const fallDuration = 3 + Math.random() * 3;
-            drop.style.animationDuration = fallDuration + 's';
-
-            // Click handler
-            drop.onclick = function() {
-                handleDropClick(drop, isClean);
-            };
-
-            gameArea.appendChild(drop);
-
-            // Remove drop after it falls (missed)
-            setTimeout(() => {
-                if (drop.parentElement) {
-                    drop.remove();
-                }
-            }, fallDuration * 1000);
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            switch(type) {
+                case 'collect':
+                    oscillator.frequency.value = 800;
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.1);
+                    break;
+                case 'miss':
+                    oscillator.frequency.value = 200;
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.2);
+                    break;
+                case 'milestone':
+                    oscillator.frequency.value = 1000;
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.5);
+                    break;
+                case 'win':
+                    // Play ascending notes for win
+                    [523, 587, 659, 784].forEach((freq, i) => {
+                        const osc = audioContext.createOscillator();
+                        const gain = audioContext.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioContext.destination);
+                        osc.frequency.value = freq;
+                        gain.gain.setValueAtTime(0.2, audioContext.currentTime + i * 0.15);
+                        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + i * 0.15 + 0.3);
+                        osc.start(audioContext.currentTime + i * 0.15);
+                        osc.stop(audioContext.currentTime + i * 0.15 + 0.3);
+                    });
+                    break;
+            }
         }
 
-        // Handle Drop Click
-        function handleDropClick(drop, isClean) {
-            if (!gameActive || gamePaused) return;
+        // Start game with difficulty
+        function startGame(difficulty) {
+            gameState.difficulty = difficulty;
+            const settings = difficultySettings[difficulty];
+            
+            gameState.lives = settings.lives;
+            gameState.dropSpeed = settings.dropSpeed;
+            gameState.spawnRate = settings.spawnRate;
+            gameState.winScore = settings.winScore;
+            gameState.totalVillages = settings.totalVillages;
+            
+            document.getElementById('difficultyScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+            document.getElementById('difficultyDisplay').textContent = difficulty.toUpperCase();
+            document.getElementById('villagesTotal').textContent = gameState.totalVillages;
+            
+            updateDisplay();
+            initGame();
+        }
 
-            const rect = drop.getBoundingClientRect();
-            const splash = document.createElement('div');
-            splash.className = 'splash';
-            splash.style.left = rect.left + 'px';
-            splash.style.top = rect.top + 'px';
+        // Initialize game
+        function initGame() {
+            const gameArea = document.getElementById('gameArea');
+            const bucket = document.getElementById('bucket');
+            
+            // Mouse movement for bucket
+            gameArea.addEventListener('mousemove', (e) => {
+                if (gameState.isPaused || gameState.isGameOver) return;
+                const rect = gameArea.getBoundingClientRect();
+                let x = e.clientX - rect.left;
+                x = Math.max(50, Math.min(x, rect.width - 50));
+                bucket.style.left = x + 'px';
+            });
 
-            if (isClean) {
-                // Clean water - gain points
-                score += 10;
-                splash.textContent = '+10';
-                splash.classList.add('good');
-                
-                // Check village milestone
-                if (score % 250 === 0 && score > 0) {
-                    villages++;
-                    showVillageCelebration();
-                    updateProgress();
-                    
-                    // Check win condition
-                    if (villages >= 10) {
-                        winGame();
-                    }
+            // Touch movement for mobile
+            gameArea.addEventListener('touchmove', (e) => {
+                if (gameState.isPaused || gameState.isGameOver) return;
+                e.preventDefault();
+                const rect = gameArea.getBoundingClientRect();
+                let x = e.touches[0].clientX - rect.left;
+                x = Math.max(50, Math.min(x, rect.width - 50));
+                bucket.style.left = x + 'px';
+            });
+
+            // Start spawning drops
+            gameState.spawnInterval = setInterval(spawnDrop, gameState.spawnRate);
+            
+            // Start game loop
+            gameLoop();
+        }
+
+        // Spawn a drop
+        function spawnDrop() {
+            if (gameState.isPaused || gameState.isGameOver) return;
+
+            const gameArea = document.getElementById('gameArea');
+            const drop = document.createElement('div');
+            drop.className = 'drop';
+            
+            // 70% chance of clean drop, 30% contaminated
+            const isClean = Math.random() < 0.7;
+            drop.classList.add(isClean ? 'clean' : 'contaminated');
+            
+            // Random horizontal position
+            const x = Math.random() * (gameArea.offsetWidth - 40);
+            drop.style.left = x + 'px';
+            drop.style.top = '-50px';
+            
+            // Click to collect (interactive element)
+            drop.addEventListener('click', () => {
+                if (isClean) {
+                    collectDrop(drop, true);
                 }
+            });
+            
+            gameArea.appendChild(drop);
+            gameState.drops.push({
+                element: drop,
+                y: -50,
+                isClean: isClean
+            });
+        }
+
+        // Game loop
+        function gameLoop() {
+            if (gameState.isGameOver) return;
+
+            const gameArea = document.getElementById('gameArea');
+            const bucket = document.getElementById('bucket');
+            const bucketRect = bucket.getBoundingClientRect();
+            const gameAreaRect = gameArea.getBoundingClientRect();
+
+            // Update drops
+            gameState.drops.forEach((drop, index) => {
+                if (gameState.isPaused) return;
+
+                // Move drop down
+                drop.y += gameState.dropSpeed;
+                drop.element.style.top = drop.y + 'px';
+
+                // Check collision with bucket
+                const dropRect = drop.element.getBoundingClientRect();
+                if (
+                    dropRect.bottom >= bucketRect.top &&
+                    dropRect.top <= bucketRect.bottom &&
+                    dropRect.right >= bucketRect.left &&
+                    dropRect.left <= bucketRect.right
+                ) {
+                    collectDrop(drop.element, drop.isClean);
+                    gameState.drops.splice(index, 1);
+                }
+
+                // Remove if off screen
+                if (drop.y > gameArea.offsetHeight) {
+                    drop.element.remove();
+                    gameState.drops.splice(index, 1);
+                }
+            });
+
+            gameState.animationFrame = requestAnimationFrame(gameLoop);
+        }
+
+        // Collect drop
+        function collectDrop(dropElement, isClean) {
+            if (isClean) {
+                // Clean water collected
+                gameState.score += 10;
+                gameState.combo++;
+                
+                // Combo bonus
+                if (gameState.combo >= 5) {
+                    gameState.score += 25;
+                    showCombo();
+                    gameState.combo = 0;
+                }
+                
+                playSound('collect');
+                
+                // Splash animation
+                dropElement.classList.add('splash-effect');
+                setTimeout(() => dropElement.remove(), 500);
+                
+                // Check for milestone
+                checkMilestone();
+                
             } else {
-                // Contaminated water - lose life
-                lives--;
-                splash.textContent = '-1 Life';
-                splash.classList.add('bad');
+                // Contaminated water
+                gameState.lives--;
+                gameState.combo = 0;
+                playSound('miss');
                 
-                // Pulse lives display
-                livesDisplay.classList.add('warning');
-                setTimeout(() => livesDisplay.classList.remove('warning'), 1500);
+                // Shake animation
+                document.getElementById('gameArea').classList.add('shake');
+                setTimeout(() => {
+                    document.getElementById('gameArea').classList.remove('shake');
+                }, 300);
                 
-                // Check lose condition
-                if (lives <= 0) {
-                    gameOver();
+                dropElement.remove();
+                
+                if (gameState.lives <= 0) {
+                    gameOver(false);
                 }
             }
-
-            document.body.appendChild(splash);
-            setTimeout(() => splash.remove(), 600);
-
-            drop.remove();
-            updateUI();
-        }
-
-        // Update UI
-        function updateUI() {
-            scoreDisplay.textContent = score;
-            livesDisplay.textContent = '💧'.repeat(lives);
-            villagesDisplay.textContent = villages;
-        }
-
-        // Update Progress Bar
-        function updateProgress() {
-            const percentage = (villages / 10) * 100;
-            progressFill.style.width = percentage + '%';
-            progressFill.textContent = Math.round(percentage) + '%';
-        }
-
-        // Village Celebration
-        function showVillageCelebration() {
-            const message = document.createElement('div');
-            message.className = 'splash good';
-            message.textContent = `Village ${villages} Saved! 🎉`;
-            message.style.left = '50%';
-            message.style.top = '50%';
-            message.style.transform = 'translate(-50%, -50%)';
-            message.style.fontSize = '2.5rem';
-            message.style.zIndex = '100';
-            document.body.appendChild(message);
-            setTimeout(() => message.remove(), 2000);
-        }
-
-        // Win Game
-        function winGame() {
-            gameActive = false;
-            clearInterval(dropInterval);
-            clearInterval(difficultyInterval);
-
-            // Clear remaining drops
-            gameArea.innerHTML = '';
-
-            // Show win screen
-            document.getElementById('winScore').textContent = score;
-            gameOverScreen.classList.add('hidden');
-            startScreen.classList.add('hidden');
-            gameArea.classList.add('hidden');
-            winScreen.classList.remove('hidden');
-
-            // Confetti celebration
-            createConfetti();
-        }
-
-        // Game Over
-        function gameOver() {
-            gameActive = false;
-            clearInterval(dropInterval);
-            clearInterval(difficultyInterval);
-
-            // Clear remaining drops
-            gameArea.innerHTML = '';
-
-            // Show game over screen
-            document.getElementById('finalScore').textContent = score;
-            document.getElementById('finalVillages').textContent = villages;
-            gameOverScreen.classList.remove('hidden');
-            startScreen.classList.add('hidden');
-            gameArea.classList.add('hidden');
-            winScreen.classList.add('hidden');
-        }
-
-        // Reset Game
-        function resetGame() {
-            gameActive = false;
-            gamePaused = false;
-            clearInterval(dropInterval);
-            clearInterval(difficultyInterval);
-            gameArea.innerHTML = '';
-
-            score = 0;
-            lives = 3;
-            villages = 0;
-
-            updateUI();
-            updateProgress();
-
-            // Show start screen
-            startScreen.classList.remove('hidden');
-            gameOverScreen.classList.add('hidden');
-            winScreen.classList.add('hidden');
-            gameArea.classList.add('hidden');
-            resetBtn.style.display = 'none';
-            pauseBtn.style.display = 'none';
-        }
-
-        // Toggle Pause
-        function togglePause() {
-            gamePaused = !gamePaused;
-            pauseBtn.textContent = gamePaused ? 'Resume' : 'Pause';
-        }
-
-        // Create Confetti
-        function createConfetti() {
-            const colors = ['#FFC107', '#ff9800', '#4CAF50', '#2196F3', '#f44336'];
             
-            for (let i = 0; i < 100; i++) {
-                setTimeout(() => {
-                    const confetti = document.createElement('div');
-                    confetti.className = 'confetti';
-                    confetti.style.left = Math.random() * 100 + '%';
-                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
-                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
-                    celebration.appendChild(confetti);
-                    
-                    setTimeout(() => confetti.remove(), 3000);
-                }, i * 30);
+            updateDisplay();
+            
+            // Increase speed every 100 points
+            if (gameState.score % 100 === 0 && gameState.score > 0) {
+                gameState.dropSpeed += 0.3;
+            }
+        }
+
+        // Show combo counter
+        function showCombo() {
+            const comboCounter = document.getElementById('comboCounter');
+            comboCounter.style.display = 'block';
+            setTimeout(() => {
+                comboCounter.style.display = 'none';
+            }, 2000);
+        }
+
+        // Check for milestone
+        function checkMilestone() {
+            const pointsPerVillage = Math.floor(gameState.winScore / gameState.totalVillages);
+            const currentVillages = Math.floor(gameState.score / pointsPerVillage);
+            
+            if (currentVillages > gameState.villages && currentVillages <= gameState.totalVillages) {
+                gameState.villages = currentVillages;
+                showMilestone(gameState.villages);
+                playSound('milestone');
+                
+                // Check for win
+                if (gameState.score >= gameState.winScore) {
+                    gameOver(true);
+                }
+            }
+        }
+
+        // Show milestone message
+        function showMilestone(villageNumber) {
+            const message = document.createElement('div');
+            message.className = 'milestone-message';
+            message.textContent = milestoneMessages[villageNumber - 1] || `Village ${villageNumber} saved!`;
+            document.body.appendChild(message);
+            
+            setTimeout(() => {
+                message.remove();
+            }, 3000);
+        }
+
+        // Update display
+        function updateDisplay() {
+            document.getElementById('scoreDisplay').textContent = gameState.score;
+            document.getElementById('villagesCount').textContent = gameState.villages;
+            
+            // Update lives
+            const livesDisplay = document.getElementById('livesDisplay');
+            livesDisplay.innerHTML = '';
+            for (let i = 0; i < gameState.lives; i++) {
+                const life = document.createElement('span');
+                life.className = 'life';
+                life.textContent = '💧';
+                livesDisplay.appendChild(life);
+            }
+            
+            // Update progress bar
+            const progress = (gameState.score / gameState.winScore) * 100;
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = Math.min(progress, 100) + '%';
+            document.getElementById('progressPercent').textContent = Math.min(Math.floor(progress), 100) + '%';
+            
+            // Update next milestone
+            const pointsPerVillage = Math.floor(gameState.winScore / gameState.totalVillages);
+            const nextMilestone = (gameState.villages + 1) * pointsPerVillage;
+            document.getElementById('nextMilestone').textContent = nextMilestone;
+        }
+
+        // Toggle pause
+        function togglePause() {
+            gameState.isPaused = !gameState.isPaused;
+            const pauseBtn = document.getElementById('pauseBtn');
+            pauseBtn.textContent = gameState.isPaused ? 'RESUME' : 'PAUSE';
+        }
+
+        // Game over
+        function gameOver(won) {
+            gameState.isGameOver = true;
+            clearInterval(gameState.spawnInterval);
+            cancelAnimationFrame(gameState.animationFrame);
+            
+            const endScreen = document.getElementById('endScreen');
+            const endTitle = document.getElementById('endTitle');
+            const endMessage = document.getElementById('endMessage');
+            const finalScore = document.getElementById('finalScore');
+            
+            finalScore.textContent = gameState.score;
+            
+            if (won) {
+                endTitle.textContent = '🏆 YOU WON! 🏆';
+                endMessage.innerHTML = `Congratulations! You helped bring clean water to ${gameState.villages} villages!<br>Your impact: ${gameState.villages * 100} people now have access to clean water.`;
+                playSound('win');
+            } else {
+                endTitle.textContent = '💧 Game Over';
+                endMessage.innerHTML = `You helped ${gameState.villages} villages! Keep playing to save more communities.`;
+            }
+            
+            endScreen.style.display = 'flex';
+        }
+
+        // Reset game
+        function resetGame() {
+            // Clear all drops
+            gameState.drops.forEach(drop => drop.element.remove());
+            gameState.drops = [];
+            
+            // Clear intervals
+            if (gameState.spawnInterval) clearInterval(gameState.spawnInterval);
+            if (gameState.animationFrame) cancelAnimationFrame(gameState.animationFrame);
+            
+            // Reset state
+            gameState = {
+                score: 0,
+                lives: 3,
+                villages: 0,
+                totalVillages: 10,
+                combo: 0,
+                isPaused: false,
+                isGameOver: false,
+                difficulty: 'normal',
+                dropSpeed: 2,
+                spawnRate: 1500,
+                winScore: 2500,
+                drops: [],
+                animationFrame: null,
+                spawnInterval: null
+            };
+            
+            // Hide end screen
+            document.getElementById('endScreen').style.display = 'none';
+            
+            // Show difficulty screen
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('difficultyScreen').classList.remove('hidden');
+        }
+
+        // Share score
+        function shareScore() {
+            const text = `I just scored ${gameState.score} points in Water Drop Hero and helped ${gameState.villages} villages get clean water! Can you beat my score? Play at [your-github-pages-url] #charitywater`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Water Drop Hero Score',
+                    text: text
+                });
+            } else {
+                // Fallback - copy to clipboard
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Score copied to clipboard! Share it with your friends!');
+                });
             }
         }
     </script>
